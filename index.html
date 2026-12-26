@@ -1,369 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khatfat Al Burak LLC — A World of Taste</title>
-  <meta name="description" content="UAE's premium food distribution gateway — bringing the world's finest food to your business." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Khatfat Al Burak: a world of taste</title>
+  <meta name="description" content="Khatfat Al Burak supplies frozen, chilled, dry and non-food products to caterers, restaurants, supermarkets and wholesalers in the UAE and the Gulf.">
+  <meta name="theme-color" content="#d9b25c">
+  <link rel="icon" href="media/emblem.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="models/burak.glb" as="fetch" crossorigin>
+  <link rel="modulepreload" href="vendor/three.min.js">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('live', 'loading')</script>
 </head>
 <body>
-
-<!-- Fixed canvas layers -->
-<canvas id="bgCanvas"></canvas>
-<canvas id="particleCanvas"></canvas>
-<canvas id="physicsCanvas"></canvas>
-
-<!-- Loader -->
-<div id="loader">
-  <div class="ldr-ring"></div>
-  <div class="ldr-letter">B</div>
-  <div class="ldr-bar-wrap"><div class="ldr-bar"></div></div>
-  <div class="ldr-label">KHATFAT AL BURAK</div>
-</div>
-
-<!-- Custom cursor -->
-<div id="cursorDot"></div>
-<div id="cursorRing"></div>
-
-<!-- Saffron ribbon (scroll progress) -->
-<div id="ribbon"><div id="ribbonFill"></div><div id="ribbonTip"></div></div>
-
-<!-- Navbar -->
-<nav id="navbar">
-  <a href="#s-hero" class="nav-logo">
-    <div class="nav-emblem">B</div>
-    <span class="nav-wordmark">Khatfat Al Burak</span>
-  </a>
-  <div class="nav-links" id="navLinks">
-    <a href="#s-categories">Products</a>
-    <a href="#s-brands">Brands</a>
-    <a href="#s-serve">We Serve</a>
-    <a href="#s-worldmap">Distribution</a>
-    <a href="#s-contact" class="nav-pill">Get In Touch</a>
-  </div>
-  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
-</nav>
-
-<!-- ═══════════════ MAIN ═══════════════ -->
+<canvas id="set" aria-hidden="true"></canvas>
+<div id="wait" aria-hidden="true"><img src="media/emblem.svg" alt="" width="84" height="92"></div>
+<header>
+  <a class="brand" href="#top"><img src="media/emblem.svg" alt="" width="34" height="37"><span>Khatfat Al Burak</span></a>
+  <nav aria-label="Main"><a href="#frozen">Range</a><a href="#origins">Origins</a><a href="#serve">Customers</a></nav>
+  <a class="button" href="#contact">Contact us</a>
+</header>
 <main>
-
-<!-- ─── HERO ─────────────────────────── -->
-<section id="s-hero">
-  <div class="hero-vignette"></div>
-  <div id="hero-center">
-    <span id="hero-badge">UAE · Est. 2024</span>
-    <h1 id="hero-title">A World<br>of Taste.</h1>
-    <p id="hero-sub">Premium food distribution gateway — UAE to the World</p>
-    <div id="hero-cta-wrap">
-      <a href="#s-gateway" class="btn-hero" id="heroCta">
-        Discover <i class="fas fa-arrow-down"></i>
-      </a>
+  <section id="top">
+    <h1>A world of taste</h1>
+    <p class="text intro" data-on="0 .12">We bring good food to the kitchens, shops and warehouses of the UAE and the Gulf.</p>
+    <div class="text" data-on=".84 1"><h2>Everything your kitchen needs, from one supplier</h2><p class="only3d">Pick anything up and turn it around.</p></div>
+    <img class="photo" src="media/win-packs.webp" alt="Burak rice, spices, oil and ghee" width="760" height="1140" loading="lazy">
+  </section>
+  <section id="frozen">
+    <div class="text" data-on=".42 1"><h2>Frozen</h2><p>Prawns, beef, vegetables and fries, kept frozen from the source to your door.</p></div>
+    <img class="photo" src="media/win-prawns.webp" alt="Prawns on ice" width="760" height="1140" loading="lazy">
+  </section>
+  <section id="chilled">
+    <div class="text" data-on=".42 1"><h2>Chilled</h2><p>Milk, butter, cheese and yoghurt, held at the right temperature at every step.</p></div>
+    <img class="photo" src="media/win-dairy.webp" alt="Milk, butter and hard cheese" width="760" height="1140" loading="lazy">
+  </section>
+  <section id="dry">
+    <div class="text" data-on=".42 1"><h2>Dry goods</h2><p>Rice, oils, spices and pantry staples. <span class="only3d">Tap a bowl.</span></p></div>
+    <img class="photo" src="media/win-spices.webp" alt="Whole spices on a board" width="760" height="1140" loading="lazy">
+  </section>
+  <section id="nonfood">
+    <div class="text" data-on=".42 1"><h2>Non-food</h2><p>Boxes, bags, cups and cleaning supplies, so one order covers the whole kitchen.</p></div>
+    <img class="photo" src="media/win-nonfood.webp" alt="Burak bag, box and jar" width="760" height="1140" loading="lazy">
+  </section>
+  <section id="origins">
+    <div class="text" data-on="0 .22"><h2>Sourced abroad, delivered here</h2><p>We buy from producers in Europe and deliver from the UAE.</p></div>
+    <div class="text" data-on=".24 .47"><h2>Emborg and Tulip</h2><p>From Denmark: dairy and food products from Emborg, meat and provisions from Tulip.</p></div>
+    <div class="text" data-on=".49 .69"><h2>Farm Frites</h2><p>From the Netherlands: frozen potato products made for busy kitchens.</p></div>
+    <div class="text" data-on=".71 1"><h2>Delivered across the Gulf</h2><p>From the UAE to restaurants, shops and warehouses in the GCC.</p></div>
+    <div id="towns" aria-hidden="true"></div>
+  </section>
+  <section id="serve">
+    <div class="text" data-on="0 .2"><h2>Caterers</h2><p>High-volume supply for kitchens that never stop.</p></div>
+    <div class="text" data-on=".2 .5"><h2>Restaurants</h2><p>The ingredients your menu depends on, delivered in time for service.</p></div>
+    <div class="text" data-on=".5 .8"><h2>Supermarkets</h2><p>Frozen, chilled and dry stock for every aisle.</p></div>
+    <div class="text" data-on=".8 1"><h2>Wholesalers</h2><p>Bulk quantities at trade prices.</p></div>
+  </section>
+  <section id="contact">
+    <div class="text pack" data-on=".3 1">
+      <h2>Pack your crate</h2>
+      <p>Tap what you need, then send us the list. We’ll reply with what we can supply.</p>
+      <div class="chips" id="chips" role="group" aria-label="What do you need?"></div>
+      <a class="button" id="send" href="mailto:info@khatfatalburak.com">Email us</a>
+      <p class="address">info@khatfatalburak.com<br>Dubai, United Arab Emirates</p>
     </div>
-  </div>
-  <div id="hero-scroll"><div class="hs-mouse"><div class="hs-wheel"></div></div><span>Scroll</span></div>
-  <div id="hero-mark">KHATFAT AL BURAK LLC</div>
-</section>
-
-<!-- ─── MANIFESTO ─────────────────────── -->
-<section id="s-gateway">
-  <!-- Mascot entry video as looping cinematic background -->
-  <div class="gw-video-bg">
-    <video autoplay muted loop playsinline id="gatewayVideo"
-           src="assets/mascot-entry.mp4"></video>
-    <div class="gw-video-overlay"></div>
-  </div>
-
-  <div class="gw-inner">
-    <div class="gw-line">We are</div>
-    <div class="gw-line gw-gold">the premium gateway</div>
-    <div class="gw-line">that brings the world's</div>
-    <div class="gw-line gw-gold">finest food</div>
-    <div class="gw-line">to your business.</div>
-  </div>
-</section>
-
-<!-- ─── PRODUCT REVEAL ────────────────── -->
-<section id="s-products">
-  <div class="exhibits-grid" id="exhibitsGrid">
-    <div class="exhibit" data-i="0">
-      <div class="ex-light"></div>
-      <div class="ex-frame"><img src="assets/cat-frozen.jpg" alt="Frozen" /></div>
-      <div class="ex-info"><span class="ex-num">01</span><span class="ex-name">Frozen Foods</span></div>
-    </div>
-    <div class="exhibit" data-i="1">
-      <div class="ex-light"></div>
-      <div class="ex-frame"><img src="assets/cat-chilled.jpg" alt="Chilled" /></div>
-      <div class="ex-info"><span class="ex-num">02</span><span class="ex-name">Chilled Items</span></div>
-    </div>
-    <div class="exhibit" data-i="2">
-      <div class="ex-light"></div>
-      <div class="ex-frame"><img src="assets/brand-dry.jpg" alt="Dry" /></div>
-      <div class="ex-info"><span class="ex-num">03</span><span class="ex-name">Dry Goods</span></div>
-    </div>
-    <div class="exhibit" data-i="3">
-      <div class="ex-light"></div>
-      <div class="ex-frame"><img src="assets/cat-nonfood.jpg" alt="Non-Food" /></div>
-      <div class="ex-info"><span class="ex-num">04</span><span class="ex-name">Non-Food Items</span></div>
-    </div>
-  </div>
-  <p class="exhibits-foot" id="exhibitsFoot">Four categories. Infinite quality.</p>
-</section>
-
-<!-- ─── POLAROID GALLERY ────────────────── -->
-<section id="s-polaroids">
-  <div class="pol-header">
-    <span class="pol-badge">PREMIUM SELECTION</span>
-    <h2 class="pol-title">From Farm.<br><em>To Table.</em></h2>
-    <p class="pol-sub">A world of flavours — captured.</p>
-  </div>
-  <div class="polaroid-track">
-    <div class="polaroid" data-tilt="-7" data-delay="0">
-      <div class="pol-img"><img src="assets/prod-rice.jpg" alt="Basmati Rice"/></div>
-      <p class="pol-caption">Aged Basmati</p>
-    </div>
-    <div class="polaroid" data-tilt="5" data-delay="0.1">
-      <div class="pol-img"><img src="assets/prod-spices.jpg" alt="Whole Spices"/></div>
-      <p class="pol-caption">Artisan Spices</p>
-    </div>
-    <div class="polaroid" data-tilt="-4" data-delay="0.2">
-      <div class="pol-img"><img src="assets/prod-oil.jpg" alt="Cooking Oils"/></div>
-      <p class="pol-caption">Cold-Press Oils</p>
-    </div>
-    <div class="polaroid" data-tilt="8" data-delay="0.05">
-      <div class="pol-img"><img src="assets/cat-frozen.jpg" alt="Frozen Foods"/></div>
-      <p class="pol-caption">Frozen Premium</p>
-    </div>
-    <div class="polaroid" data-tilt="-5" data-delay="0.25">
-      <div class="pol-img"><img src="assets/prod-biryani.jpg" alt="Biryani"/></div>
-      <p class="pol-caption">Royal Biryani</p>
-    </div>
-    <div class="polaroid" data-tilt="3" data-delay="0.15">
-      <div class="pol-img"><img src="assets/brand-frozen.jpg" alt="Emborg"/></div>
-      <p class="pol-caption">EMBORG Heritage</p>
-    </div>
-  </div>
-</section>
-
-<!-- ─── CATEGORIES (horizontal pinned) ── -->
-<div id="s-categories">
-  <div class="cat-outer" id="catOuter">
-    <div class="cat-wrapper" id="catWrapper">
-
-      <div class="cat-panel">
-        <div class="cat-bg" style="background-image:url('assets/cat-frozen.jpg')"></div>
-        <div class="cat-dim"></div>
-        <div class="cat-content">
-          <div class="cat-num">01</div>
-          <h2 class="cat-name">Frozen<br>Foods</h2>
-          <div class="cat-rule"></div>
-          <p class="cat-desc">Premium frozen meats, seafood, vegetables and ready meals — cold chain integrity guaranteed from source to shelf.</p>
-          <div class="cat-badge"><i class="fas fa-snowflake"></i> Cold Chain Certified</div>
-        </div>
-      </div>
-
-      <div class="cat-panel">
-        <div class="cat-bg" style="background-image:url('assets/cat-chilled.jpg')"></div>
-        <div class="cat-dim"></div>
-        <div class="cat-content">
-          <div class="cat-num">02</div>
-          <h2 class="cat-name">Chilled<br>Items</h2>
-          <div class="cat-rule"></div>
-          <p class="cat-desc">Farm-fresh dairy, chilled meats and deli items. Temperature-sensitive products handled with precision at every step.</p>
-          <div class="cat-badge"><i class="fas fa-temperature-low"></i> Farm Fresh</div>
-        </div>
-      </div>
-
-      <div class="cat-panel">
-        <div class="cat-bg" style="background-image:url('assets/brand-dry.jpg')"></div>
-        <div class="cat-dim"></div>
-        <div class="cat-content">
-          <div class="cat-num">03</div>
-          <h2 class="cat-name">Dry<br>Goods</h2>
-          <div class="cat-rule"></div>
-          <p class="cat-desc">Premium basmati, grains, spices, oils and pantry essentials — sourced from the world's finest producers.</p>
-          <div class="cat-badge"><i class="fas fa-wheat-awn"></i> Premium Grade</div>
-        </div>
-      </div>
-
-      <div class="cat-panel">
-        <div class="cat-bg" style="background-image:url('assets/cat-nonfood.jpg')"></div>
-        <div class="cat-dim"></div>
-        <div class="cat-content">
-          <div class="cat-num">04</div>
-          <h2 class="cat-name">Non-Food<br>Items</h2>
-          <div class="cat-rule"></div>
-          <p class="cat-desc">Packaging, cleaning supplies and operational essentials — complete solutions for foodservice and retail operations.</p>
-          <div class="cat-badge"><i class="fas fa-box-open"></i> All Categories</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- ─── PRODUCT MAGNETS ────────────────── -->
-<section id="s-magnets">
-  <div class="mag-header">
-    <span class="mag-badge">INTERACTIVE</span>
-    <h2 class="mag-title">Drag Our World.</h2>
-    <p class="mag-sub">Pick up any product — rearrange it on your terms.</p>
-  </div>
-  <div class="magnets-board" id="magnetsBoard">
-    <div class="magnet" style="top:28%;left:8%"  data-img="assets/magnet-rice.jpg"    data-label="Basmati Rice"></div>
-    <div class="magnet" style="top:55%;left:15%" data-img="assets/magnet-spices.jpg"  data-label="Artisan Spices"></div>
-    <div class="magnet" style="top:18%;left:34%" data-img="assets/magnet-oil.jpg"     data-label="Cooking Oils"></div>
-    <div class="magnet" style="top:62%;left:40%" data-img="assets/magnet-frozen.jpg"  data-label="Frozen Meats"></div>
-    <div class="magnet" style="top:25%;left:56%" data-img="assets/magnet-dairy.jpg"   data-label="Fresh Dairy"></div>
-    <div class="magnet" style="top:65%;left:62%" data-img="assets/magnet-biryani.jpg" data-label="Royal Biryani"></div>
-    <div class="magnet" style="top:18%;left:76%" data-img="assets/magnet-dry.jpg"     data-label="Dry Goods"></div>
-    <div class="magnet" style="top:58%;left:82%" data-img="assets/magnet-cuts.jpg"    data-label="Premium Cuts"></div>
-  </div>
-</section>
-
-<!-- ─── WORLD MAP ─────────────────────── -->
-<section id="s-worldmap">
-  <canvas id="mapCanvas"></canvas>
-  <div class="map-text">
-    <span class="map-badge" id="mapBadge">Global Distribution</span>
-    <h2 class="map-title" id="mapTitle">From UAE.<br><em>To the World.</em></h2>
-    <p class="map-sub" id="mapSub">Distributing across UAE, GCC and international markets — sourcing from Europe's finest producers.</p>
-  </div>
-</section>
-
-<!-- ─── BRANDS ────────────────────────── -->
-<section id="s-brands">
-
-  <div class="brand-panel">
-    <div class="brand-bg" style="background-image:url('assets/brand-frozen.jpg')"></div>
-    <div class="brand-dim"></div>
-    <div class="brand-content">
-      <span class="brand-origin">Denmark</span>
-      <h2 class="brand-giant brand-reveal">EMBORG</h2>
-      <p class="brand-desc">Premium European dairy and food products. A heritage of quality trusted by foodservice professionals worldwide.</p>
-      <span class="brand-seg">Dairy &amp; Specialties</span>
-    </div>
-    <div class="brand-visual">
-      <div class="brand-img-wrap">
-        <img src="assets/brand-frozen.jpg" alt="Emborg" />
-      </div>
-    </div>
-  </div>
-
-  <div class="brand-panel">
-    <div class="brand-bg" style="background-image:url('assets/brand-showcase.jpg')"></div>
-    <div class="brand-dim"></div>
-    <div class="brand-content">
-      <span class="brand-origin">Netherlands</span>
-      <h2 class="brand-giant brand-reveal">FARM<br>FRITES</h2>
-      <p class="brand-desc">World-leading frozen potato products. Consistent quality for the global foodservice industry.</p>
-      <span class="brand-seg">Frozen Potato Products</span>
-    </div>
-    <div class="brand-visual">
-      <div class="brand-img-wrap">
-        <img src="assets/brand-showcase.jpg" alt="Farm Frites" />
-      </div>
-    </div>
-  </div>
-
-  <div class="brand-panel">
-    <div class="brand-bg" style="background-image:url('assets/brand-dry.jpg')"></div>
-    <div class="brand-dim"></div>
-    <div class="brand-content">
-      <span class="brand-origin">Denmark</span>
-      <h2 class="brand-giant brand-reveal">TULIP</h2>
-      <p class="brand-desc">175+ years of heritage. One of Europe's largest food manufacturers delivering premium provisions worldwide.</p>
-      <span class="brand-seg">Premium Meat &amp; Provisions</span>
-    </div>
-    <div class="brand-visual">
-      <div class="brand-img-wrap">
-        <img src="assets/brand-dry.jpg" alt="Tulip" />
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<!-- ─── WHO WE SERVE ──────────────────── -->
-<div id="s-serve">
-  <div class="serve-stage" id="serveStage">
-
-    <div class="serve-panel s-p-base">
-      <div class="serve-bg" style="background-image:url('assets/serve-catering.jpg')"></div>
-      <div class="serve-dim"></div>
-      <div class="serve-content">
-        <span class="serve-num">01</span>
-        <h2 class="serve-word">Catering</h2>
-        <p class="serve-line">High-volume supply for operations that never stop.</p>
-      </div>
-    </div>
-
-    <div class="serve-panel">
-      <div class="serve-bg" style="background-image:url('assets/serve-restaurant.jpg')"></div>
-      <div class="serve-dim"></div>
-      <div class="serve-content">
-        <span class="serve-num">02</span>
-        <h2 class="serve-word">Restaurants</h2>
-        <p class="serve-line">Premium ingredients. Reliable delivery. Every service, every time.</p>
-      </div>
-    </div>
-
-    <div class="serve-panel">
-      <div class="serve-bg" style="background-image:url('assets/serve-supermarket.jpg')"></div>
-      <div class="serve-dim"></div>
-      <div class="serve-content">
-        <span class="serve-num">03</span>
-        <h2 class="serve-word">Supermarkets</h2>
-        <p class="serve-line">Fresh, frozen and dry — every aisle, one trusted supplier.</p>
-      </div>
-    </div>
-
-    <div class="serve-panel">
-      <div class="serve-bg" style="background-image:url('assets/serve-wholesale.jpg')"></div>
-      <div class="serve-dim"></div>
-      <div class="serve-content">
-        <span class="serve-num">04</span>
-        <h2 class="serve-word">Wholesale</h2>
-        <p class="serve-line">Bulk distribution. Trade pricing. Flexible solutions at scale.</p>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- ─── CONTACT ───────────────────────── -->
-<section id="s-contact">
-  <div class="contact-inner">
-    <div class="contact-logo" id="contactLogo">B</div>
-    <p class="contact-line" id="contactLine">Let's build something extraordinary.</p>
-    <a href="mailto:info@khatfatalburak.com" class="contact-cta" id="contactCta">
-      Begin the Journey
-    </a>
-    <div class="contact-meta" id="contactMeta">
-      <span>Dubai, United Arab Emirates</span>
-      <span class="dot">·</span>
-      <span>info@khatfatalburak.com</span>
-    </div>
-  </div>
-  <div class="contact-footer">© 2024 Khatfat Al Burak LLC &nbsp;·&nbsp; <em>Strong. Intelligent. Respected.</em></div>
-</section>
-
+  </section>
 </main>
-
-<!-- Mascot guide — static PNG only -->
-<div id="mascotGuide">
-  <div class="guide-bubble" id="guideBubble"><p id="bubbleText">Welcome to Khatfat Al Burak!</p></div>
-  <img src="assets/mascot-nobg.png" alt="Burak Mascot"
-       id="guideMascot" class="guide-mascot show" />
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="script.js"></script>
+<div class="tabs" id="rangeTabs" role="group" aria-label="Our range"><button type="button" data-go="frozen">Frozen</button><button type="button" data-go="chilled">Chilled</button><button type="button" data-go="dry">Dry goods</button><button type="button" data-go="nonfood">Non-food</button></div>
+<div class="tabs" id="serveTabs" role="group" aria-label="Who we supply"><button type="button">Caterers</button><button type="button">Restaurants</button><button type="button">Supermarkets</button><button type="button">Wholesalers</button></div>
+<div class="held" id="held" aria-live="polite"><h2></h2><p></p><button class="button" type="button">Put it back</button></div>
+<ul class="unseen" id="reach" aria-label="Products in view"></ul>
+<script type="module">
+  import './js/pack.js';
+  if (location.protocol === 'https:') navigator.serviceWorker?.register('sw.js');
+  import('./js/show.js').catch(e => { console.error('3D could not start, showing the plain page.', e); document.documentElement.classList.remove('live', 'loading'); document.body.classList.remove('dark'); document.querySelectorAll('section').forEach(s => { s.style.height = ''; }); });
+</script>
 </body>
 </html>
